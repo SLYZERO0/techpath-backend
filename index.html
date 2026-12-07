@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="techpath-icon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechPath — IT Learning Platform</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0A0E1A;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00D4FF;
+    --accent2: #7C3AED;
+    --accent3: #10B981;
+    --text: #E8EDF5;
+    --muted: #6B7FA3;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+    --gold: #FBBF24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ── LANDING ── */
+  #landing {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-orb2 {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative; z-index: 10;
+    background: rgba(10,14,26,0.8);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent2); }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124,58,237,0.3); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(0,212,255,0.08); }
+
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .stats-row {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-l { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* Features */
+  .features {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .feature-card:hover { border-color: rgba(0,212,255,0.3); }
+
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+  .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* Pricing */
+  .pricing {
+    padding: 80px 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .plan-card:hover { transform: translateY(-4px); }
+  .plan-card.popular {
+    border-color: var(--accent2);
+    background: linear-gradient(135deg, rgba(124,58,237,0.08), var(--surface));
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent2);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .plan-name { font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+  .plan-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .plan-price sup { font-size: 1rem; vertical-align: super; }
+  .plan-price sub { font-size: 0.9rem; color: var(--muted); }
+  .plan-desc { font-size: 0.82rem; color: var(--muted); margin: 12px 0 24px; }
+
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li {
+    font-size: 0.87rem;
+    color: var(--muted);
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plan-features li::before { content: '✓'; color: var(--accent3); font-weight: 700; }
+
+  .btn-plan {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-plan-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-plan-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-plan-filled {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+  }
+  .btn-plan-filled:hover { opacity: 0.9; }
+
+  /* ── MODAL / AUTH FLOW ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    animation: slideUp 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none; border: none;
+    color: var(--muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal-step { display: none; }
+  .modal-step.active { display: block; }
+
+  .modal h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+  .modal p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--surface); }
+
+  .id-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .id-upload-area:hover { border-color: var(--accent); background: rgba(0,212,255,0.03); }
+  .id-upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  .upload-icon { font-size: 2rem; margin-bottom: 10px; }
+  .upload-label { font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; }
+  .upload-sub { font-size: 0.78rem; color: var(--muted); }
+
+  .upload-preview {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .upload-preview.show { display: flex; }
+  .upload-preview span { font-size: 0.85rem; color: var(--accent3); flex: 1; }
+
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .step-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .step-dot.done { background: var(--accent3); }
+  .step-dot.active { background: var(--accent); }
+  .step-line { flex: 1; height: 1px; background: var(--border); }
+
+  .alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert-info { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2); color: var(--accent); }
+  .alert-success { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); color: var(--accent3); }
+  .alert-warning { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); color: var(--gold); }
+
+  .plan-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .plan-option {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .plan-option:hover { border-color: var(--accent); }
+  .plan-option.selected { border-color: var(--accent2); background: rgba(124,58,237,0.1); }
+  .plan-option .po-name { font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+  .plan-option .po-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .plan-option .po-period { font-size: 0.72rem; color: var(--muted); }
+
+  .verifying {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .progress-bar {
+    background: var(--border);
+    border-radius: 100px;
+    height: 4px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+
+  /* ── DASHBOARD ── */
+  #dashboard {
+    background: var(--bg);
+    position: relative;
+    z-index: 5;             /* above fixed glows, below modal z-index:1000 */
+  }
+
+  .dash-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .dash-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .trial-badge {
+    background: rgba(251,191,36,0.12);
+    border: 1px solid rgba(251,191,36,0.3);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .dash-body {
+    display: flex;
+    height: calc(100vh - 69px);
+  }
+
+  .sidebar {
+    width: 240px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .sidebar-section { margin-bottom: 28px; }
+  .sidebar-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+  .sidebar-item:hover { background: var(--surface2); color: var(--text); }
+  .sidebar-item.active { background: rgba(0,212,255,0.08); color: var(--accent); border-color: rgba(0,212,255,0.15); }
+
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px;
+  }
+
+  .welcome-strip {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,212,255,0.08));
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .welcome-text h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+  .welcome-text p { font-size: 0.88rem; color: var(--muted); }
+
+  .trial-countdown {
+    text-align: right;
+  }
+  .countdown-n {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .countdown-l { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .course-card:hover { transform: translateY(-2px); border-color: rgba(0,212,255,0.25); }
+
+  .course-thumb {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+  }
+
+  .course-level {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+  }
+  .level-beginner { background: rgba(16,185,129,0.2); color: var(--accent3); }
+  .level-intermediate { background: rgba(251,191,36,0.15); color: var(--gold); }
+  .level-advanced { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+  .course-body { padding: 18px; }
+  .course-body h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+  .course-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+
+  .course-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .course-prog { margin-top: 10px; }
+  .course-prog-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  /* Lesson viewer */
+  .lesson-view { display: none; }
+  .lesson-view.open { display: block; }
+  .course-list-view { display: block; }
+  .course-list-view.hidden { display: none; }
+
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .btn-back {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+  .lesson-content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+  }
+
+  .lesson-main {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .lesson-sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .lesson-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+  .lesson-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 24px; }
+
+  .lesson-text {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.92rem;
+  }
+  .lesson-text h3 { color: var(--text); font-size: 1.05rem; margin: 24px 0 10px; }
+
+  .code-block {
+    background: #0d1520;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin: 16px 0;
+    overflow-x: auto;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .code-block .c { color: var(--muted); }
+  .code-block .k { color: var(--accent2); }
+  .code-block .s { color: var(--accent3); }
+
+  .quiz-section {
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .quiz-q { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .quiz-opt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.87rem;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: rgba(0,212,255,0.04); }
+  .quiz-opt.correct { border-color: var(--accent3); background: rgba(16,185,129,0.08); color: var(--accent3); }
+  .quiz-opt.wrong { border-color: var(--danger); background: rgba(239,68,68,0.08); color: var(--danger); }
+  .quiz-opt:disabled { cursor: default; }
+
+  .module-list { list-style: none; }
+  .module-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--muted);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .module-item:hover { background: var(--surface2); color: var(--text); }
+  .module-item.active { background: rgba(0,212,255,0.08); color: var(--accent); }
+  .module-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+  .module-item.done .module-dot { background: var(--accent3); }
+  .module-item.active .module-dot { background: var(--accent); }
+
+  .upgrade-cta {
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.08));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .upgrade-cta h4 { font-size: 0.95rem; margin-bottom: 6px; }
+  .upgrade-cta p { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+
+  /* AI Chat */
+  .ai-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ai-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: blink 2s infinite;
+  }
+
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .msg-ai {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+  }
+  .msg-user {
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.3);
+    align-self: flex-end;
+    color: var(--text);
+  }
+
+  .ai-input-row {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+  }
+
+  .ai-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.86rem;
+    outline: none;
+  }
+  .ai-input:focus { border-color: var(--accent); }
+
+  .btn-send {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    transition: opacity 0.2s;
+  }
+  .btn-send:hover { opacity: 0.85; }
+  .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .typing-indicator {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 60px;
+    margin: 0 16px 12px;
+  }
+  .typing-indicator.show { display: flex; }
+  .typing-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-5px)} }
+
+  /* Success */
+  .success-check {
+    width: 64px; height: 64px;
+    background: rgba(16,185,129,0.1);
+    border: 2px solid var(--accent3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px;
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.82rem;
+    margin-top: 6px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 60px 16px; }
+    .features, .pricing { padding: 48px 20px; }
+    .lesson-content { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .dash-nav { padding: 14px 16px; }
+    .main { padding: 20px 16px; }
+    .plan-selector { grid-template-columns: 1fr; }
+    nav .btn-outline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb2"></div>
+
+<!-- ═══════════════════ LANDING ═══════════════════ -->
+<div id="landing" class="screen active">
+  <nav>
+    <div class="logo">Tech<span>Path</span></div>
+    <div class="nav-links">
+      <a onclick="document.querySelector('.features').scrollIntoView({behavior:'smooth'})">Courses</a>
+      <a onclick="document.querySelector('.pricing').scrollIntoView({behavior:'smooth'})">Pricing</a>
+      <a onclick="showModal('login')">Log In</a>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-outline" onclick="showModal('login')">Log In</button>
+      <button class="btn-primary" onclick="showModal('register')">Start Free Trial</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">LIVE PLATFORM · 12,000+ STUDENTS</div>
+    <h1>Master <em>IT Skills</em><br>That Actually Matter</h1>
+    <p>From networking to cybersecurity, cloud computing to coding — TechPath delivers structured, hands-on IT education with AI-powered tutoring.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showModal('register')" style="padding:14px 32px;font-size:1rem">Start 7-Day Free Trial</button>
+      <button class="btn-outline" onclick="document.querySelector('.pricing').scrollIntoView({behavior:'smooth'})" style="padding:14px 32px;font-size:1rem">View Pricing</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">240+</div><div class="stat-l">Courses</div></div>
+      <div class="stat"><div class="stat-n">12K</div><div class="stat-l">Students</div></div>
+      <div class="stat"><div class="stat-n">96%</div><div class="stat-l">Pass Rate</div></div>
+      <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">AI Tutor</div></div>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="section-label">// WHAT YOU GET</div>
+    <div class="section-title">Everything to launch your IT career</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,0.1)">🌐</div>
+        <h3>Networking Fundamentals</h3>
+        <p>TCP/IP, DNS, VLANs, routing protocols. Build and troubleshoot real networks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,58,237,0.15)">🔐</div>
+        <h3>Cybersecurity</h3>
+        <p>Ethical hacking, penetration testing, SIEM tools, and incident response workflows.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(16,185,129,0.1)">☁️</div>
+        <h3>Cloud Computing</h3>
+        <p>AWS, Azure, and GCP — hands-on labs with real cloud infrastructure.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(239,68,68,0.1)">💻</div>
+        <h3>Linux & Systems</h3>
+        <p>Command line mastery, shell scripting, server administration and automation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(251,191,36,0.1)">🤖</div>
+        <h3>AI Tutor — 24/7</h3>
+        <p>Stuck on a concept? Your AI tutor explains, quizzes you, and adapts to your pace.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,0.08)">🏆</div>
+        <h3>Certifications Prep</h3>
+        <p>CompTIA A+, Network+, Security+, AWS SAA — full exam prep bundles included.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="section-label">// PRICING</div>
+    <div class="section-title">Simple, transparent pricing</div>
+    <div class="alert alert-info">⚡ 7-day free trial included with all plans — no charge until your trial ends</div>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name">Daily Access</div>
+        <div class="plan-price"><sup>R</sup>16<sub>/day</sub></div>
+        <div class="plan-desc">Full access, billed daily</div>
+        <ul class="plan-features">
+          <li>All 240+ courses</li>
+          <li>AI tutor access</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="showModal('register','daily')">Start Trial →</button>
+      </div>
+      <div class="plan-card popular">
+        <div class="plan-badge">BEST VALUE</div>
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price"><sup>R</sup>100<sub>/mo</sub></div>
+        <div class="plan-desc">Save vs daily billing</div>
+        <ul class="plan-features">
+          <li>All 240+ courses</li>
+          <li>AI tutor access</li>
+          <li>Progress tracking</li>
+          <li>Certificates</li>
+        </ul>
+        <button class="btn-plan btn-plan-filled" onclick="showModal('register','monthly')">Start Trial →</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Yearly</div>
+        <div class="plan-price"><sup>R</sup>500<sub>/yr</sub></div>
+        <div class="plan-desc">Best deal — 58% savings</div>
+        <ul class="plan-features">
+          <li>All 240+ courses</li>
+          <li>AI tutor access</li>
+          <li>Progress tracking</li>
+          <li>Certificates</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="showModal('register','yearly')">Start Trial →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="text-align:center;padding:40px;border-top:1px solid var(--border);color:var(--muted);font-size:0.8rem;position:relative;z-index:2">
+    © 2026 TechPath. All rights reserved. · ID verification required to protect students and maintain a safe learning environment.
+  </footer>
+</div>
+
+<!-- ═══════════════════ AUTH MODAL ═══════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <!-- Step indicators -->
+    <div class="step-indicator" id="stepIndicator" style="display:none">
+      <div class="step-dot active" id="sd1"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="sd2"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="sd3"></div>
+      <div class="step-line"></div>
+      <div class="step-dot" id="sd4"></div>
+    </div>
+
+    <!-- STEP: Login -->
+    <div class="modal-step active" id="step-login">
+      <h2>Welcome back</h2>
+      <p class="sub">Log in to continue your learning journey.</p>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPwd" placeholder="••••••••">
+      </div>
+      <div id="loginError" class="error-msg">Incorrect email or password.</div>
+      <button class="btn-primary" style="width:100%;padding:13px;font-size:0.95rem;margin-top:8px" onclick="doLogin()">Log In</button>
+      <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:16px">
+        No account? <a style="color:var(--accent);cursor:pointer" onclick="switchToRegister()">Start free trial →</a>
+      </p>
+    </div>
+
+    <!-- STEP 1: Personal Info -->
+    <div class="modal-step" id="step-1">
+      <h2>Create your account</h2>
+      <p class="sub">Step 1 of 4 — Personal information</p>
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" id="regName" placeholder="Thabo Nkosi">
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="regEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPwd" placeholder="Min. 8 characters">
+      </div>
+      <div class="form-group">
+        <label>Phone number</label>
+        <input type="tel" id="regPhone" placeholder="+27 82 000 0000">
+      </div>
+      <div id="step1Error" class="error-msg">Please fill in all fields.</div>
+      <button class="btn-primary" style="width:100%;padding:13px;font-size:0.95rem;margin-top:4px" onclick="goStep(2)">Continue →</button>
+    </div>
+
+    <!-- STEP 2: ID Verification -->
+    <div class="modal-step" id="step-2">
+      <h2>Verify your identity</h2>
+      <p class="sub">Step 2 of 4 — We verify every student to maintain a safe, human-only learning community. Upload a valid government-issued ID (National ID, Passport, or Driver's Licence).</p>
+
+      <div class="alert alert-info">🔒 Your ID is encrypted and used only for verification. It is never shared with third parties.</div>
+
+      <div class="form-group">
+        <label>ID / Passport number</label>
+        <input type="text" id="idNumber" placeholder="e.g. 9001015009087">
+        <div id="idError" class="error-msg">Please enter a valid ID number.</div>
+      </div>
+
+      <div class="form-group">
+        <label>ID document type</label>
+        <select id="idType">
+          <option value="">— Select document type —</option>
+          <option value="national">South African National ID</option>
+          <option value="passport">Passport</option>
+          <option value="driver">Driver's Licence</option>
+          <option value="foreign">Foreign National ID</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Upload ID document</label>
+        <div class="id-upload-area" id="uploadArea">
+          <input type="file" id="idFile" accept="image/*,.pdf" onchange="handleFileUpload(event)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-label">Click to upload or drag & drop</div>
+          <div class="upload-sub">JPG, PNG or PDF · Max 5MB</div>
+        </div>
+        <div class="upload-preview" id="uploadPreview">
+          <span>✅</span>
+          <span id="uploadedFilename">document.jpg</span>
+          <span style="color:var(--accent3);font-size:0.78rem">Uploaded</span>
+        </div>
+        <div id="uploadError" class="error-msg">Please upload your ID document.</div>
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <button class="btn-outline" style="flex:1;padding:12px" onclick="goStep(1)">← Back</button>
+        <button class="btn-primary" style="flex:2;padding:12px" onclick="goStep(3)">Verify Identity →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Plan selection -->
+    <div class="modal-step" id="step-3">
+      <h2>Choose your plan</h2>
+      <p class="sub">Step 3 of 4 — Your 7-day free trial starts today. You won't be charged until your trial ends.</p>
+
+      <div class="plan-selector">
+        <div class="plan-option" id="plan-daily" onclick="selectPlan('daily')">
+          <div class="po-name">Daily</div>
+          <div class="po-price">R16</div>
+          <div class="po-period">per day</div>
+        </div>
+        <div class="plan-option selected" id="plan-monthly" onclick="selectPlan('monthly')">
+          <div class="po-name">Monthly</div>
+          <div class="po-price">R100</div>
+          <div class="po-period">per month</div>
+        </div>
+        <div class="plan-option" id="plan-yearly" onclick="selectPlan('yearly')">
+          <div class="po-name">Yearly</div>
+          <div class="po-price">R500</div>
+          <div class="po-period">per year</div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning">⏳ Free trial: 7 days · No charge today · Cancel anytime before trial ends</div>
+
+      <div class="form-group" style="margin-top:8px">
+        <label>Payment method (billing starts after trial)</label>
+        <select id="payMethod">
+          <option value="">— Select payment method —</option>
+          <option value="card">Credit / Debit Card</option>
+          <option value="eft">EFT / Bank Transfer</option>
+          <option value="ozow">Ozow Instant EFT</option>
+          <option value="snapscan">SnapScan</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="cardDetails" style="display:none">
+        <label>Card number</label>
+        <input type="text" placeholder="0000 0000 0000 0000" id="cardNum" oninput="formatCard(this)" maxlength="19">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <input type="text" placeholder="MM / YY" maxlength="7" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:8px;font-family:inherit;font-size:0.92rem;outline:none">
+          <input type="text" placeholder="CVV" maxlength="4" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:8px;font-family:inherit;font-size:0.92rem;outline:none">
+        </div>
+      </div>
+
+      <div id="payError" class="error-msg">Please select a payment method.</div>
+
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn-outline" style="flex:1;padding:12px" onclick="goStep(2)">← Back</button>
+        <button class="btn-primary" style="flex:2;padding:12px" onclick="goStep(4)">Start Free Trial →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Verifying -->
+    <div class="modal-step" id="step-4">
+      <div class="verifying" id="verifyingView">
+        <div class="spinner"></div>
+        <h3 style="font-size:1.1rem;margin-bottom:6px" id="verifyLabel">Verifying your identity…</h3>
+        <p style="font-size:0.82rem;color:var(--muted)" id="verifySub">Checking document authenticity</p>
+        <div class="progress-bar" style="margin-top:20px">
+          <div class="progress-fill" id="verifyProgress" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="verifySuccess" style="display:none;text-align:center;padding:10px 0">
+        <div class="success-check">✓</div>
+        <h2 style="margin-bottom:8px">You're all set!</h2>
+        <p class="sub" style="text-align:center">Identity verified. Your 7-day free trial has started. Welcome to TechPath!</p>
+        <div class="alert alert-success" style="text-align:left">✅ ID verified · Trial starts now · No charge for 7 days</div>
+        <button class="btn-primary" id="enterDashboardBtn" style="width:100%;padding:13px;font-size:0.95rem" onclick="enterDashboard()">Enter Learning Platform →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+<div id="dashboard" class="screen">
+  <div class="dash-nav">
+    <div class="logo" style="font-size:1.1rem">Tech<span>Path</span></div>
+    <div class="dash-user">
+      <div class="trial-badge" id="trialBadge">🕐 7 days left</div>
+      <div class="avatar" id="userAvatar">T</div>
+      <span style="font-size:0.88rem;font-weight:500" id="dashUsername">Thabo</span>
+      <button class="btn-outline" style="padding:7px 14px;font-size:0.8rem" onclick="logOut()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Learn</div>
+        <div class="sidebar-item active" onclick="showSection('courses')">📚 All Courses</div>
+        <div class="sidebar-item" onclick="showSection('my')">▶ My Progress</div>
+        <div class="sidebar-item" onclick="showSection('ai')">🤖 AI Tutor</div>
+        <div class="sidebar-item" onclick="showSection('certs')">🏆 Certificates</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Topics</div>
+        <div class="sidebar-item" onclick="filterCourses('networking')">🌐 Networking</div>
+        <div class="sidebar-item" onclick="filterCourses('security')">🔐 Security</div>
+        <div class="sidebar-item" onclick="filterCourses('cloud')">☁️ Cloud</div>
+        <div class="sidebar-item" onclick="filterCourses('linux')">🐧 Linux</div>
+        <div class="sidebar-item" onclick="filterCourses('coding')">💻 Coding</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <div class="sidebar-item" onclick="showSection('billing')">💳 Billing</div>
+        <div class="sidebar-item" onclick="showSection('settings')">⚙️ Settings</div>
+      </div>
+    </div>
+
+    <div class="main" id="mainContent">
+
+      <!-- COURSES VIEW -->
+      <div id="coursesView">
+        <div class="course-list-view" id="courseListView">
+          <div class="welcome-strip">
+            <div class="welcome-text">
+              <h2>Welcome back, <span id="wUsername">Thabo</span> 👋</h2>
+              <p>Your learning streak: <strong style="color:var(--accent)">3 days</strong> · Keep it up!</p>
+            </div>
+            <div class="trial-countdown">
+              <div class="countdown-n" id="trialDays">7</div>
+              <div class="countdown-l">days of free trial<br>remaining</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px">
+            <div>
+              <div class="section-label" style="margin-bottom:4px">// ALL COURSES</div>
+              <h3 style="font-size:1.1rem;font-weight:600">Continue where you left off</h3>
+            </div>
+            <input placeholder="Search courses…" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:9px 14px;border-radius:8px;font-family:inherit;font-size:0.85rem;outline:none;width:220px" oninput="searchCourses(this.value)">
+          </div>
+
+          <div class="courses-grid" id="coursesGrid"></div>
+        </div>
+
+        <!-- LESSON VIEW -->
+        <div class="lesson-view" id="lessonView">
+          <div class="lesson-header">
+            <button class="btn-back" onclick="backToCourses()">← Back to courses</button>
+            <h2 style="font-size:1.1rem;font-weight:600" id="lessonCourseTitle"></h2>
+          </div>
+          <div class="lesson-content">
+            <div class="lesson-main">
+              <div class="lesson-title" id="lessonTitle"></div>
+              <div class="lesson-meta" id="lessonMeta"></div>
+              <div class="lesson-text" id="lessonBody"></div>
+              <div class="quiz-section" id="quizSection"></div>
+            </div>
+            <div class="lesson-sidebar">
+              <div style="font-size:0.85rem;font-weight:600;margin-bottom:14px">Course Modules</div>
+              <ul class="module-list" id="moduleList"></ul>
+              <div class="upgrade-cta" id="upgradeBox" style="display:none">
+                <h4>Upgrade to unlock all</h4>
+                <p>Get 240+ courses, AI tutor & certifications</p>
+                <button class="btn-primary" style="width:100%;padding:10px;font-size:0.85rem">Upgrade Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI TUTOR -->
+      <div id="aiView" style="display:none">
+        <div class="section-label" style="margin-bottom:8px">// AI TUTOR</div>
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Ask anything about IT</h3>
+        <div class="ai-section">
+          <div class="ai-header">
+            <div class="ai-dot"></div>
+            <span style="font-weight:600;font-size:0.9rem">TechPath AI Tutor</span>
+            <span style="margin-left:auto;font-size:0.75rem;color:var(--accent3)">Online</span>
+          </div>
+          <div class="ai-messages" id="aiMessages">
+            <div class="msg msg-ai">👋 Hi! I'm your personal IT tutor. I can explain networking concepts, help debug code, quiz you on cybersecurity, or guide you through cloud architecture. What would you like to learn today?</div>
+          </div>
+          <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+          </div>
+          <div class="ai-input-row">
+            <input class="ai-input" id="aiInput" placeholder="Ask about TCP/IP, Python, AWS, cybersecurity…" onkeydown="if(event.key==='Enter')sendAIMessage()">
+            <button class="btn-send" id="sendBtn" onclick="sendAIMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING -->
+      <div id="billingView" style="display:none">
+        <div class="section-label" style="margin-bottom:8px">// BILLING</div>
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Your Subscription</h3>
+        <div class="welcome-strip" style="margin-bottom:20px">
+          <div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px">Current Plan</div>
+            <div style="font-size:1.4rem;font-weight:700" id="billingPlanName">Monthly — R100/month</div>
+            <div style="font-size:0.85rem;color:var(--gold);margin-top:6px">🕐 Free trial · 7 days remaining · No charge yet</div>
+          </div>
+          <button class="btn-primary" onclick="showSection('ai')">Upgrade Plan</button>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-family:'Space Mono',monospace">Billing History</div>
+          <div style="font-size:0.88rem;color:var(--muted);text-align:center;padding:20px 0">No charges yet — your trial is active.</div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="settingsView" style="display:none">
+        <div class="section-label" style="margin-bottom:8px">// SETTINGS</div>
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Account Settings</h3>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:500px">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="settingsName" value="">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="settingsEmail" value="">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Change password…">
+          </div>
+          <div class="alert alert-success" style="margin-bottom:0">✅ Identity verified — ID on file</div>
+          <button class="btn-primary" style="margin-top:18px;padding:12px 28px" onclick="alert('Settings saved!')">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- CERTS -->
+      <div id="certsView" style="display:none">
+        <div class="section-label" style="margin-bottom:8px">// CERTIFICATES</div>
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:8px">Your Certificates</h3>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:24px">Complete a course to earn a shareable certificate.</p>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:48px;text-align:center">
+          <div style="font-size:3rem;margin-bottom:16px">🏆</div>
+          <div style="font-size:1rem;font-weight:600;margin-bottom:8px">No certificates yet</div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-bottom:20px">Finish your first course to unlock your certificate.</div>
+          <button class="btn-primary" onclick="showSection('courses')">Browse Courses →</button>
+        </div>
+      </div>
+
+      <!-- MY PROGRESS -->
+      <div id="myView" style="display:none">
+        <div class="section-label" style="margin-bottom:8px">// MY PROGRESS</div>
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Your Learning Journey</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center">
+            <div style="font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--accent)">3</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px">Day Streak</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center">
+            <div style="font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--accent2)">1</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px">In Progress</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center">
+            <div style="font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--accent3)">0</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px">Completed</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center">
+            <div style="font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--gold)">45m</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px">Time Learned</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:48px;font-size:0.88rem;color:var(--muted);text-align:center">
+          Complete lessons to see your progress here 🚀
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ─── SUPABASE INIT (graceful fallback if the CDN fails to load) ───
+  const SUPABASE_URL = "https://zufzrjwgdogqardxaqvu.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_SAF01As18Tje8ZnFooQdqQ_zWVX7hLh";
+
+  let supabaseClient = null;
+  try {
+    if (typeof supabase !== 'undefined' && typeof supabase.createClient === 'function') {
+      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } else {
+      console.warn('Supabase SDK not loaded — auth will fall back to guest mode.');
+    }
+  } catch (err) {
+    console.warn('Supabase init failed:', err);
+  }
+
+  // ─── STATE ───
+  let currentUser = null;
+  let currentPlan = 'monthly';
+  let uploadedFile = false;
+  let currentStep = 1;
+  let allCourses = [];
+  let currentCourse = null;
+  let currentModuleIdx = 0;
+
+  // ─── COURSES DATA ───
+  const coursesData = [
+    {
+      id: 1,
+      title: 'Networking Fundamentals',
+      desc: 'Master TCP/IP, DNS, DHCP, subnetting and routing from the ground up.',
+      icon: '🌐',
+      bg: 'linear-gradient(135deg,#0A1628,#1a2a4a)',
+      level: 'beginner',
+      tag: 'networking',
+      lessons: 12,
+      duration: '8h 30m',
+      progress: 25,
+      modules: [
+        { title: 'What is a Network?', done: true },
+        { title: 'OSI Model', done: true },
+        { title: 'TCP/IP Deep Dive', done: false, active: true },
+        { title: 'IP Addressing & Subnetting', done: false },
+        { title: 'DNS & DHCP', done: false },
+        { title: 'Routing Protocols', done: false },
+      ],
+      lesson: {
+        title: 'TCP/IP Deep Dive',
+        meta: '⏱ 45 min · Lesson 3 of 12 · Networking Fundamentals',
+        body: `
+          <h3>What is TCP/IP?</h3>
+          <p>TCP/IP (Transmission Control Protocol/Internet Protocol) is the foundational communication protocol suite of the internet. It defines how data is packaged, addressed, transmitted, and received across networks.</p>
+
+          <h3>The Four Layers</h3>
+          <p>Unlike the OSI model's seven layers, TCP/IP condenses networking into four layers, each responsible for distinct functions:</p>
+          <p><strong style="color:var(--accent)">1. Application Layer</strong> — Where user-facing protocols live: HTTP, FTP, SMTP, DNS, SSH.</p>
+          <p><strong style="color:var(--accent)">2. Transport Layer</strong> — Manages end-to-end communication via TCP (reliable) or UDP (fast).</p>
+          <p><strong style="color:var(--accent)">3. Internet Layer</strong> — Handles logical addressing and routing via IP, ICMP, ARP.</p>
+          <p><strong style="color:var(--accent)">4. Network Access Layer</strong> — Physical transmission of data bits over Ethernet, Wi-Fi, etc.</p>
+
+          <h3>TCP vs UDP — When to use which?</h3>
+          <p>TCP guarantees delivery with handshaking and retransmission. Use it for web browsing, email, and file transfers. UDP skips the handshake for speed — ideal for live video, VoIP, and DNS queries.</p>
+
+          <h3>The Three-Way Handshake</h3>
+          <div class="code-block">
+<span class="c"># TCP connection establishment</span>
+Client → Server : <span class="k">SYN</span>        (I want to connect)
+Server → Client : <span class="k">SYN-ACK</span>    (OK, I acknowledge)
+Client → Server : <span class="k">ACK</span>        (Great, let's go!)
+<span class="c">
+# Connection is now established ✓</span>
+          </div>
+
+          <h3>Try it yourself — ping and traceroute</h3>
+          <div class="code-block">
+<span class="c"># Test connectivity to Google DNS</span>
+$ <span class="k">ping</span> <span class="s">8.8.8.8</span>
+
+<span class="c"># Trace the route packets take</span>
+$ <span class="k">traceroute</span> <span class="s">google.com</span>   <span class="c"># Linux/Mac</span>
+$ <span class="k">tracert</span> <span class="s">google.com</span>      <span class="c"># Windows</span>
+          </div>
+        `,
+        quiz: {
+          q: 'Which TCP/IP layer is responsible for logical addressing and routing?',
+          opts: ['Application Layer', 'Transport Layer', 'Internet Layer', 'Network Access Layer'],
+          correct: 2
+        }
+      }
+    },
+    {
+      id: 2,
+      title: 'Cybersecurity Essentials',
+      desc: 'Learn threat analysis, ethical hacking basics, and how to protect systems.',
+      icon: '🔐',
+      bg: 'linear-gradient(135deg,#1a0a2e,#2d1155)',
+      level: 'intermediate',
+      tag: 'security',
+      lessons: 16,
+      duration: '12h',
+      progress: 0,
+      modules: [
+        { title: 'Threat Landscape 2025', done: false, active: true },
+        { title: 'Network Scanning & Recon', done: false },
+        { title: 'Vulnerability Assessment', done: false },
+        { title: 'Password Attacks & Defense', done: false },
+        { title: 'Malware Analysis', done: false },
+        { title: 'Incident Response', done: false },
+      ],
+      lesson: {
+        title: 'Threat Landscape 2025',
+        meta: '⏱ 55 min · Lesson 1 of 16 · Cybersecurity Essentials',
+        body: `
+          <h3>The Modern Attack Surface</h3>
+          <p>In 2025, the attack surface has exploded. Every IoT device, cloud function, and API endpoint is a potential entry point. Understanding the landscape is the first step to defending it.</p>
+
+          <h3>Top Threat Categories</h3>
+          <p><strong style="color:var(--danger)">Ransomware</strong> — Encrypts victim data and demands payment. Now targeting critical infrastructure.</p>
+          <p><strong style="color:var(--danger)">Phishing & Social Engineering</strong> — 82% of breaches involve a human element. AI-powered spear phishing is on the rise.</p>
+          <p><strong style="color:var(--danger)">Supply Chain Attacks</strong> — Compromising trusted software vendors to reach downstream targets.</p>
+          <p><strong style="color:var(--danger)">Zero-Day Exploits</strong> — Vulnerabilities unknown to the vendor, sold on the dark web for millions.</p>
+
+          <h3>The CIA Triad</h3>
+          <div class="code-block">
+<span class="k">Confidentiality</span>  → Only authorised users can access data
+<span class="k">Integrity</span>        → Data cannot be tampered with undetected
+<span class="k">Availability</span>     → Systems are accessible when needed
+          </div>
+
+          <h3>Nmap — Your first recon tool</h3>
+          <div class="code-block">
+<span class="c"># Scan your own network (NEVER scan without permission)</span>
+$ <span class="k">nmap</span> <span class="s">-sV -O 192.168.1.0/24</span>
+
+<span class="c"># -sV  : detect service versions</span>
+<span class="c"># -O   : detect operating system</span>
+          </div>
+        `,
+        quiz: {
+          q: 'What does the "I" in the CIA triad stand for?',
+          opts: ['Intelligence', 'Integrity', 'Intrusion', 'Isolation'],
+          correct: 1
+        }
+      }
+    },
+    {
+      id: 3,
+      title: 'AWS Cloud Practitioner',
+      desc: 'Pass the AWS CCP exam. Covers core services, pricing, and cloud concepts.',
+      icon: '☁️',
+      bg: 'linear-gradient(135deg,#0f1e2e,#1a3550)',
+      level: 'beginner',
+      tag: 'cloud',
+      lessons: 20,
+      duration: '15h',
+      progress: 0,
+      modules: [
+        { title: 'Cloud Concepts & Benefits', done: false, active: true },
+        { title: 'AWS Global Infrastructure', done: false },
+        { title: 'Core Services — EC2 & S3', done: false },
+        { title: 'IAM & Security', done: false },
+        { title: 'Pricing & Support Plans', done: false },
+        { title: 'Practice Exam', done: false },
+      ],
+      lesson: {
+        title: 'Cloud Concepts & Benefits',
+        meta: '⏱ 40 min · Lesson 1 of 20 · AWS Cloud Practitioner',
+        body: `
+          <h3>What is Cloud Computing?</h3>
+          <p>Cloud computing delivers IT resources — servers, storage, databases, networking — over the internet on a pay-as-you-go basis. You stop buying hardware and start renting capacity.</p>
+
+          <h3>Six Benefits of AWS Cloud</h3>
+          <p><strong style="color:var(--accent)">1. Trade capital expense for variable expense</strong> — Pay only for what you consume.</p>
+          <p><strong style="color:var(--accent)">2. Massive economies of scale</strong> — AWS passes savings from running millions of customers.</p>
+          <p><strong style="color:var(--accent)">3. Stop guessing capacity</strong> — Scale up or down in minutes.</p>
+          <p><strong style="color:var(--accent)">4. Increase speed and agility</strong> — Deploy worldwide in minutes.</p>
+          <p><strong style="color:var(--accent)">5. Stop spending on data centers</strong> — Focus on your customers, not hardware.</p>
+          <p><strong style="color:var(--accent)">6. Go global in minutes</strong> — AWS spans 33 geographic regions.</p>
+
+          <h3>Service Models</h3>
+          <div class="code-block">
+<span class="k">IaaS</span>  (Infrastructure as a Service) → EC2, S3
+<span class="k">PaaS</span>  (Platform as a Service)        → Elastic Beanstalk, RDS
+<span class="k">SaaS</span>  (Software as a Service)         → Salesforce, Gmail
+          </div>
+        `,
+        quiz: {
+          q: 'Which AWS service model provides raw compute and storage infrastructure?',
+          opts: ['SaaS', 'PaaS', 'IaaS', 'FaaS'],
+          correct: 2
+        }
+      }
+    },
+    {
+      id: 4,
+      title: 'Linux Command Line Mastery',
+      desc: 'Become fluent in Bash, file systems, process management and shell scripting.',
+      icon: '🐧',
+      bg: 'linear-gradient(135deg,#0a1a0a,#1a3a1a)',
+      level: 'beginner',
+      tag: 'linux',
+      lessons: 14,
+      duration: '10h',
+      progress: 0,
+      modules: [
+        { title: 'The Terminal — Getting Started', done: false, active: true },
+        { title: 'File System Navigation', done: false },
+        { title: 'File Permissions', done: false },
+        { title: 'Process Management', done: false },
+        { title: 'Shell Scripting Basics', done: false },
+        { title: 'Cron Jobs & Automation', done: false },
+      ],
+      lesson: {
+        title: 'The Terminal — Getting Started',
+        meta: '⏱ 35 min · Lesson 1 of 14 · Linux Command Line Mastery',
+        body: `
+          <h3>Why Learn the Command Line?</h3>
+          <p>Every server in the world runs Linux. Cloud platforms, DevOps pipelines, cybersecurity tools — they all speak Bash. The terminal is your superpower.</p>
+
+          <h3>Essential Commands</h3>
+          <div class="code-block">
+<span class="k">pwd</span>             <span class="c"># Print working directory</span>
+<span class="k">ls</span> <span class="s">-la</span>          <span class="c"># List all files with permissions</span>
+<span class="k">cd</span> <span class="s">/etc</span>         <span class="c"># Change directory</span>
+<span class="k">mkdir</span> <span class="s">mydir</span>    <span class="c"># Create directory</span>
+<span class="k">cp</span> <span class="s">file1 file2</span>  <span class="c"># Copy file</span>
+<span class="k">mv</span> <span class="s">file1 dest/</span>  <span class="c"># Move / rename</span>
+<span class="k">rm</span> <span class="s">-rf dir/</span>    <span class="c"># Remove recursively (be careful!)</span>
+<span class="k">cat</span> <span class="s">file.txt</span>   <span class="c"># Display file contents</span>
+<span class="k">grep</span> <span class="s">"error" *.log</span>  <span class="c"># Search for pattern</span>
+          </div>
+
+          <h3>Getting Help</h3>
+          <div class="code-block">
+<span class="k">man</span> <span class="s">ls</span>    <span class="c"># Full manual for the ls command</span>
+<span class="k">ls</span> <span class="s">--help</span> <span class="c"># Quick reference</span>
+<span class="k">tldr</span> <span class="s">ls</span>   <span class="c"># Community-powered quick examples</span>
+          </div>
+        `,
+        quiz: {
+          q: 'Which command shows the current directory path?',
+          opts: ['cd', 'ls', 'pwd', 'dir'],
+          correct: 2
+        }
+      }
+    },
+    {
+      id: 5,
+      title: 'Python for IT Automation',
+      desc: 'Automate repetitive IT tasks using Python. Includes real sysadmin scripts.',
+      icon: '🐍',
+      bg: 'linear-gradient(135deg,#1a1500,#3a3000)',
+      level: 'intermediate',
+      tag: 'coding',
+      lessons: 18,
+      duration: '14h',
+      progress: 0,
+      modules: [
+        { title: 'Python Basics Refresher', done: false, active: true },
+        { title: 'File & Directory Operations', done: false },
+        { title: 'Network Scripting', done: false },
+        { title: 'Automating with APIs', done: false },
+        { title: 'SSH Automation with Paramiko', done: false },
+        { title: 'Build a Monitoring Script', done: false },
+      ],
+      lesson: {
+        title: 'Python Basics Refresher',
+        meta: '⏱ 50 min · Lesson 1 of 18 · Python for IT Automation',
+        body: `
+          <h3>Why Python for IT?</h3>
+          <p>Python is the automation language of the IT world. From parsing logs to managing cloud infrastructure with boto3, it's the glue that holds modern IT together.</p>
+
+          <h3>Reading and Writing Files</h3>
+          <div class="code-block">
+<span class="c"># Read a log file and find errors</span>
+<span class="k">with</span> <span class="k">open</span>(<span class="s">'/var/log/syslog'</span>, <span class="s">'r'</span>) <span class="k">as</span> f:
+    <span class="k">for</span> line <span class="k">in</span> f:
+        <span class="k">if</span> <span class="s">'ERROR'</span> <span class="k">in</span> line:
+            <span class="k">print</span>(line.strip())
+          </div>
+
+          <h3>Working with OS Module</h3>
+          <div class="code-block">
+<span class="k">import</span> os
+<span class="k">import</span> shutil
+
+<span class="c"># List directory contents</span>
+files = os.<span class="k">listdir</span>(<span class="s">'/home/user'</span>)
+
+<span class="c"># Create backup directory</span>
+os.<span class="k">makedirs</span>(<span class="s">'/backup/2025'</span>, exist_ok=<span class="k">True</span>)
+
+<span class="c"># Copy important config</span>
+shutil.<span class="k">copy2</span>(<span class="s">'/etc/nginx/nginx.conf'</span>, <span class="s">'/backup/'</span>)
+          </div>
+        `,
+        quiz: {
+          q: 'Which Python module provides OS-level operations like listing directories?',
+          opts: ['sys', 'os', 'io', 'fs'],
+          correct: 1
+        }
+      }
+    },
+    {
+      id: 6,
+      title: 'CompTIA Security+ Prep',
+      desc: 'Comprehensive exam prep for SY0-701. Practice questions & study materials.',
+      icon: '🛡️',
+      bg: 'linear-gradient(135deg,#1a0a0a,#3a1515)',
+      level: 'advanced',
+      tag: 'security',
+      lessons: 24,
+      duration: '20h',
+      progress: 0,
+      modules: [
+        { title: 'Threats, Attacks & Vulnerabilities', done: false, active: true },
+        { title: 'Technologies & Tools', done: false },
+        { title: 'Architecture & Design', done: false },
+        { title: 'Identity & Access Management', done: false },
+        { title: 'Risk Management', done: false },
+        { title: 'Cryptography & PKI', done: false },
+      ],
+      lesson: {
+        title: 'Threats, Attacks & Vulnerabilities',
+        meta: '⏱ 60 min · Lesson 1 of 24 · CompTIA Security+ Prep',
+        body: `
+          <h3>Domain 1 Overview</h3>
+          <p>This domain accounts for 24% of the Security+ exam. You must understand attack types, social engineering tactics, application vulnerabilities, and how to analyze threat indicators.</p>
+
+          <h3>Key Attack Types</h3>
+          <p><strong style="color:var(--danger)">Phishing</strong> — Deceptive emails impersonating trusted entities.</p>
+          <p><strong style="color:var(--danger)">Vishing</strong> — Voice phishing via phone calls.</p>
+          <p><strong style="color:var(--danger)">Smishing</strong> — SMS-based phishing.</p>
+          <p><strong style="color:var(--danger)">Spear Phishing</strong> — Targeted phishing using personal information.</p>
+          <p><strong style="color:var(--danger)">Whaling</strong> — Spear phishing targeting executives.</p>
+
+          <h3>MITRE ATT&CK Framework</h3>
+          <div class="code-block">
+<span class="k">Initial Access</span>   → Phishing, Exploit Public-Facing App
+<span class="k">Execution</span>        → PowerShell, Scripting Engines
+<span class="k">Persistence</span>      → Registry Run Keys, Scheduled Tasks
+<span class="k">Privilege Esc.</span>   → Bypass UAC, Access Token Manipulation
+<span class="k">Lateral Movement</span> → Pass-the-Hash, Remote Desktop
+<span class="k">Exfiltration</span>     → Data Compressed, Encrypted Channel
+          </div>
+        `,
+        quiz: {
+          q: 'Which social engineering attack specifically targets C-suite executives?',
+          opts: ['Phishing', 'Vishing', 'Spear Phishing', 'Whaling'],
+          correct: 3
+        }
+      }
+    }
+  ];
+
+  // ─── MODAL ───
+  function showModal(type, plan) {
+    if (plan) currentPlan = plan;
+    document.getElementById('modalOverlay').classList.add('open');
+
+    hideAllSteps();
+    if (type === 'login') {
+      document.getElementById('step-login').classList.add('active');
+      document.getElementById('stepIndicator').style.display = 'none';
+    } else {
+      document.getElementById('step-1').classList.add('active');
+      document.getElementById('stepIndicator').style.display = 'flex';
+      updateStepDots(1);
+      if (plan) selectPlan(plan);
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function hideAllSteps() {
+    document.querySelectorAll('.modal-step').forEach(s => s.classList.remove('active'));
+  }
+
+  function switchToRegister() {
+    hideAllSteps();
+    document.getElementById('step-1').classList.add('active');
+    document.getElementById('stepIndicator').style.display = 'flex';
+    updateStepDots(1);
+  }
+
+  function updateStepDots(active) {
+    for (let i = 1; i <= 4; i++) {
+      const d = document.getElementById('sd' + i);
+      d.classList.remove('active', 'done');
+      if (i < active) d.classList.add('done');
+      else if (i === active) d.classList.add('active');
+    }
+  }
+
+  function goStep(n) {
+    // Validation
+    if (n === 2) {
+      const name  = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pwd   = document.getElementById('regPwd').value;
+      const phone = document.getElementById('regPhone').value.trim();
+      const err   = document.getElementById('step1Error');
+
+      if (!name || !email || !pwd || !phone) {
+        err.textContent = 'Please fill in all fields.';
+        err.classList.add('show');
+        return;
+      }
+      if (pwd.length < 8) {
+        err.textContent = 'Password must be at least 8 characters.';
+        err.classList.add('show');
+        return;
+      }
+      err.classList.remove('show');
+    }
+
+    if (n === 3) {
+      const id   = document.getElementById('idNumber').value.trim();
+      const type = document.getElementById('idType').value;
+
+      if (!id || id.length < 6) {
+        document.getElementById('idError').classList.add('show');
+        return;
+      }
+      document.getElementById('idError').classList.remove('show');
+
+      if (!uploadedFile) {
+        document.getElementById('uploadError').classList.add('show');
+        return;
+      }
+      document.getElementById('uploadError').classList.remove('show');
+    }
+
+    if (n === 4) {
+      const pay = document.getElementById('payMethod').value;
+      if (!pay) {
+        document.getElementById('payError').classList.add('show');
+        return;
+      }
+      document.getElementById('payError').classList.remove('show');
+    }
+
+    hideAllSteps();
+    const step = document.getElementById('step-' + n);
+    if (step) { step.classList.add('active'); currentStep = n; }
+    updateStepDots(n);
+
+    // Run verification AFTER step is visible
+    if (n === 4) startVerification();
+  }
+
+  function startVerification() {
+    // Reset every time
+    document.getElementById('verifyingView').style.display = 'block';
+    document.getElementById('verifySuccess').style.display = 'none';
+    document.getElementById('verifyProgress').style.width  = '0%';
+
+    const steps = [
+      { label: 'Verifying your identity…',   sub: 'Checking document authenticity', pct: 20 },
+      { label: 'Cross-referencing ID…',      sub: 'Confirming identity details',    pct: 50 },
+      { label: 'Activating free trial…',     sub: 'Setting up your account',        pct: 80 },
+      { label: 'Almost done!',               sub: 'Finalising subscription',        pct: 95 },
+    ];
+    let i = 0;
+    const bar = document.getElementById('verifyProgress');
+    const lbl = document.getElementById('verifyLabel');
+    const sub = document.getElementById('verifySub');
+
+    function tick() {
+      if (i >= steps.length) {
+        bar.style.width = '100%';
+        setTimeout(() => {
+          document.getElementById('verifyingView').style.display = 'none';
+          document.getElementById('verifySuccess').style.display = 'block';
+        }, 400);
+        return;
+      }
+      const s = steps[i++];
+      lbl.textContent = s.label;
+      sub.textContent = s.sub;
+      bar.style.width = s.pct + '%';
+      setTimeout(tick, 900);
+    }
+    tick();
+  }
+
+  function selectPlan(p) {
+    currentPlan = p;
+    document.querySelectorAll('.plan-option').forEach(el => el.classList.remove('selected'));
+    document.getElementById('plan-' + p).classList.add('selected');
+  }
+
+  function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    uploadedFile = true;
+    document.getElementById('uploadedFilename').textContent = file.name;
+    document.getElementById('uploadPreview').classList.add('show');
+    document.getElementById('uploadError').classList.remove('show');
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pwd   = document.getElementById('loginPwd').value;
+    const errEl = document.getElementById('loginError');
+
+    if (!email || pwd.length < 4) {
+      errEl.textContent = 'Please enter your email and password.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    if (!supabaseClient) {
+      errEl.textContent = 'Authentication service unavailable. Please try again later.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password: pwd
+      });
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.add('show');
+        return;
+      }
+      const meta = (data.user && data.user.user_metadata) || {};
+      currentUser = {
+        name:  meta.full_name || email.split('@')[0],
+        email: email,
+        id:    data.user.id
+      };
+      errEl.classList.remove('show');
+      closeModal();
+      enterDashboard();
+    } catch (err) {
+      errEl.textContent = 'Could not sign in: ' + err.message;
+      errEl.classList.add('show');
+    }
+  }
+
+  async function enterDashboard() {
+    const nameEl  = document.getElementById('regName');
+    const emailEl = document.getElementById('regEmail');
+    const pwdEl   = document.getElementById('regPwd');
+
+    let name, email;
+
+    if (currentUser && currentUser.id) {
+      // Logged in via doLogin() — identity already known
+      name  = currentUser.name;
+      email = currentUser.email || '';
+    } else {
+      // Fresh signup from the register flow
+      name  = (nameEl.value  || '').trim() || 'Student';
+      email = (emailEl.value || '').trim();
+      const pwd = pwdEl.value;
+
+      if (supabaseClient && email && pwd) {
+        try {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password: pwd,
+            options: { data: { full_name: name } }
+          });
+          if (error) {
+            console.warn('Signup error:', error.message);
+            alert('Account could not be created: ' + error.message);
+            return;
+          }
+          if (data.user) {
+            currentUser = { name, email, id: data.user.id, plan: currentPlan };
+          }
+        } catch (err) {
+          console.warn('Signup failed:', err);
+          alert('Network error: ' + err.message);
+          return;
+        }
+      }
+      if (!currentUser) currentUser = { name, email, plan: currentPlan };
+    }
+
+    const initial = (name[0] || 'T').toUpperCase();
+    document.getElementById('userAvatar').textContent = initial;
+    document.getElementById('dashUsername').textContent = name.split(' ')[0];
+    document.getElementById('wUsername').textContent = name.split(' ')[0];
+    document.getElementById('settingsName').value  = name;
+    document.getElementById('settingsEmail').value = email;
+
+    const planLabels = {
+      daily:   'Daily — R16/day',
+      monthly: 'Monthly — R100/month',
+      yearly:  'Yearly — R500/year'
+    };
+    document.getElementById('billingPlanName').textContent = planLabels[currentPlan] || planLabels.monthly;
+
+    closeModal();
+    document.getElementById('landing').classList.remove('active');
+    document.getElementById('dashboard').classList.add('active');
+    renderCourses(coursesData);
+  }
+
+  function logOut() {
+    currentUser = null;
+    if (supabaseClient) {
+      try { supabaseClient.auth.signOut(); } catch (e) { /* ignore */ }
+    }
+    document.getElementById('dashboard').classList.remove('active');
+    document.getElementById('landing').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ─── DASHBOARD ───
+  function showSection(sec) {
+    document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+    const evt = window.event;
+    if (evt && evt.target && evt.target.classList && evt.target.classList.contains('sidebar-item')) {
+      evt.target.classList.add('active');
+    }
+
+    document.getElementById('coursesView').style.display   = sec === 'courses'  ? 'block' : 'none';
+    document.getElementById('aiView').style.display        = sec === 'ai'       ? 'block' : 'none';
+    document.getElementById('billingView').style.display   = sec === 'billing'  ? 'block' : 'none';
+    document.getElementById('settingsView').style.display  = sec === 'settings' ? 'block' : 'none';
+    document.getElementById('certsView').style.display     = sec === 'certs'    ? 'block' : 'none';
+    document.getElementById('myView').style.display        = sec === 'my'       ? 'block' : 'none';
+  }
+
+  function renderCourses(list) {
+    const grid = document.getElementById('coursesGrid');
+    grid.innerHTML = '';
+    allCourses = list;
+    list.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'course-card';
+      div.onclick = () => openCourse(c);
+      div.innerHTML = `
+        <div class="course-thumb" style="background:${c.bg}">
+          ${c.icon}
+          <span class="course-level level-${c.level}">${c.level}</span>
+        </div>
+        <div class="course-body">
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <div class="course-meta">
+            <span>📖 ${c.lessons} lessons</span>
+            <span>⏱ ${c.duration}</span>
+          </div>
+          ${c.progress > 0 ? `
+          <div class="course-prog">
+            <div class="course-prog-label"><span>Progress</span><span>${c.progress}%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%"></div></div>
+          </div>` : ''}
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function searchCourses(q) {
+    const filtered = coursesData.filter(c =>
+      c.title.toLowerCase().includes(q.toLowerCase()) ||
+      c.desc.toLowerCase().includes(q.toLowerCase())
+    );
+    renderCourses(filtered);
+  }
+
+  function filterCourses(tag) {
+    showSection('courses');
+    const filtered = coursesData.filter(c => c.tag === tag);
+    renderCourses(filtered);
+  }
+
+  function openCourse(course) {
+    currentCourse = course;
+    const activeIdx = course.modules.findIndex(m => m.active);
+    currentModuleIdx = activeIdx >= 0 ? activeIdx : 0;
+
+    document.getElementById('courseListView').classList.add('hidden');
+    document.getElementById('lessonView').classList.add('open');
+
+    document.getElementById('lessonCourseTitle').textContent = course.title;
+    document.getElementById('lessonTitle').textContent = course.lesson.title;
+    document.getElementById('lessonMeta').textContent  = course.lesson.meta;
+    document.getElementById('lessonBody').innerHTML    = course.lesson.body;
+
+    renderModules(course);
+    renderQuiz(course.lesson.quiz);
+  }
+
+  function renderModules(course) {
+    const list = document.getElementById('moduleList');
+    list.innerHTML = '';
+    course.modules.forEach((m, i) => {
+      const li = document.createElement('li');
+      li.className = 'module-item' + (m.done ? ' done' : '') + (m.active ? ' active' : '');
+      li.innerHTML = `<div class="module-dot"></div>${m.title}`;
+      li.onclick = () => loadModule(i);
+      list.appendChild(li);
+    });
+  }
+
+  function loadModule(idx) {
+    if (!currentCourse) return;
+    currentCourse.modules.forEach(m => { m.active = false; });
+    currentCourse.modules[idx].active = true;
+    currentModuleIdx = idx;
+    renderModules(currentCourse);
+  }
+
+  function renderQuiz(quiz) {
+    const sec = document.getElementById('quizSection');
+    sec.innerHTML = `
+      <div class="quiz-q">🎯 Quick Check: ${quiz.q}</div>
+      <div class="quiz-options" id="quizOpts">
+        ${quiz.opts.map((o, i) => `<button class="quiz-opt" onclick="answerQuiz(${i},${quiz.correct},this)">${o}</button>`).join('')}
+      </div>
+      <div id="quizFeedback" style="font-size:0.85rem;display:none"></div>
+    `;
+  }
+
+  function answerQuiz(chosen, correct, btn) {
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts.forEach((o, i) => {
+      o.disabled = true;
+      if (i === correct) o.classList.add('correct');
+      else if (i === chosen && chosen !== correct) o.classList.add('wrong');
+    });
+    const fb = document.getElementById('quizFeedback');
+    fb.style.display = 'block';
+    fb.innerHTML = chosen === correct
+      ? `<span style="color:var(--accent3)">✓ Correct! Well done.</span>`
+      : `<span style="color:var(--danger)">✗ Not quite. The correct answer is highlighted in green.</span>`;
+  }
+
+  function backToCourses() {
+    document.getElementById('courseListView').classList.remove('hidden');
+    document.getElementById('lessonView').classList.remove('open');
+  }
+
+  // ─── AI TUTOR ───
+  const aiResponses = {
+    default: [
+      "Great question! Let me break that down for you in a way that's easy to understand.",
+      "In IT, this is a fundamental concept. Here's how it works:",
+      "This is something every IT professional needs to know. Let me explain step by step.",
+    ],
+    tcp: "TCP (Transmission Control Protocol) ensures reliable, ordered delivery of data. It uses a three-way handshake (SYN → SYN-ACK → ACK) to establish connections before transferring data. Think of it like a phone call — you confirm both parties are ready before speaking.",
+    dns: "DNS (Domain Name System) is the internet's phonebook. When you type 'google.com', your computer asks a DNS resolver to translate that into an IP address like 172.217.14.206 so it knows where to send the data.",
+    subnet: "Subnetting divides a network into smaller networks. A /24 subnet means 256 addresses (254 usable). The formula: 2^(32 - prefix length) = total addresses. So /24 = 2^8 = 256 addresses.",
+    python: "For IT automation with Python, start with the `os`, `subprocess`, and `paramiko` modules. Here's a simple script to check disk usage:\n\nimport shutil\ntotal, used, free = shutil.disk_usage('/')\nprint(f'Free: {free // (2**30)} GB')",
+    linux: "In Linux, everything is a file! Key commands: `ls -la` (list files with permissions), `chmod 755 file` (set permissions), `ps aux` (see running processes), `netstat -tulnp` (open ports), `systemctl status nginx` (check service status).",
+    aws: "AWS has 200+ services, but start with these: EC2 (virtual servers), S3 (object storage), VPC (networking), IAM (access control), RDS (databases), Lambda (serverless functions). The free tier gives you 750 hours of EC2 t2.micro per month!",
+    security: "Cybersecurity fundamentals: understand the CIA Triad (Confidentiality, Integrity, Availability). Start by learning Kali Linux, then Nmap for scanning, Wireshark for packet analysis, and Metasploit for penetration testing. Always practice in a legal lab environment!",
+  };
+
+  function sendAIMessage() {
+    const input = document.getElementById('aiInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const messages = document.getElementById('aiMessages');
+    const typing = document.getElementById('typingIndicator');
+    const btn = document.getElementById('sendBtn');
+
+    const userDiv = document.createElement('div');
+    userDiv.className = 'msg msg-user';
+    userDiv.textContent = msg;
+    messages.appendChild(userDiv);
+    messages.appendChild(typing);
+    typing.classList.add('show');
+    input.value = '';
+    btn.disabled = true;
+    messages.scrollTop = messages.scrollHeight;
+
+    callAI(msg).then(reply => {
+      typing.classList.remove('show');
+      btn.disabled = false;
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'msg msg-ai';
+      aiDiv.textContent = reply;
+      messages.appendChild(aiDiv);
+      messages.scrollTop = messages.scrollHeight;
+    }).catch(() => {
+      typing.classList.remove('show');
+      btn.disabled = false;
+    });
+  }
+
+  function localAIResponse(userMsg) {
+    const lc = userMsg.toLowerCase();
+    if (lc.includes('tcp') || lc.includes('udp')) return aiResponses.tcp;
+    if (lc.includes('dns')) return aiResponses.dns;
+    if (lc.includes('subnet')) return aiResponses.subnet;
+    if (lc.includes('python')) return aiResponses.python;
+    if (lc.includes('linux') || lc.includes('bash') || lc.includes('command')) return aiResponses.linux;
+    if (lc.includes('aws') || lc.includes('cloud')) return aiResponses.aws;
+    if (lc.includes('security') || lc.includes('hack') || lc.includes('cyber')) return aiResponses.security;
+    return aiResponses.default[Math.floor(Math.random() * aiResponses.default.length)]
+      + " Could you be more specific about what aspect of IT you'd like to explore? I can cover networking, Linux, cloud, cybersecurity, Python automation, and exam preparation.";
+  }
+
+  async function callAI(userMsg) {
+    // NOTE: Direct browser calls to api.anthropic.com are CORS-blocked and lack an API key.
+    // This will fall back to the local response bank. Proxy through a backend/Edge Function
+    // to enable real AI replies.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    try {
+      const systemPrompt = `You are TechPath, an expert IT tutor teaching students topics like networking, cybersecurity, Linux, cloud computing, Python for automation, and IT certifications. Give concise, practical, beginner-friendly explanations. Use examples and analogies. Keep responses under 200 words. If asked about pricing or account issues, say "Please contact support." Always be encouraging.`;
+
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 1000,
+          system: systemPrompt,
+          messages: [{ role: "user", content: userMsg }]
+        }),
+        signal: controller.signal
+      });
+      const data = await response.json();
+      if (data.content && data.content[0] && data.content[0].text) return data.content[0].text;
+      return localAIResponse(userMsg);
+    } catch (e) {
+      return localAIResponse(userMsg);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function formatCard(el) {
+    let v = el.value.replace(/\D/g, '').substring(0, 16);
+    el.value = v.replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  // ─── Init (after DOM is ready) ───
+  document.addEventListener('DOMContentLoaded', () => {
+    // Show/hide card fields based on payment method
+    const payEl = document.getElementById('payMethod');
+    if (payEl) {
+      payEl.addEventListener('change', function() {
+        document.getElementById('cardDetails').style.display = this.value === 'card' ? 'block' : 'none';
+      });
+    }
+
+    // Pre-render course grid (hidden until dashboard is shown)
+    renderCourses(coursesData);
+  });
+</script>
+</body>
+</html>

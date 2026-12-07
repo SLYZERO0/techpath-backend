@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions | TechPath</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0D1117; color: #E8E8E8; }
+
+  nav {
+    background: #161B22;
+    border-bottom: 1px solid #21262D;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo { font-size: 1.3rem; font-weight: 800; color: #00C9A7; letter-spacing: 1px; }
+
+  .nav-links a {
+    color: #8B949E;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: #E8E8E8; }
+
+  .hero {
+    background: linear-gradient(135deg, #161B22 0%, #1C2333 100%);
+    padding: 60px 40px 40px;
+    text-align: center;
+    border-bottom: 1px solid #21262D;
+  }
+
+  .hero h1 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .hero p { color: #8B949E; font-size: 0.9rem; }
+  .hero .updated { color: #00C9A7; font-size: 0.8rem; margin-top: 8px; }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .section-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .tab-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border: 1px solid #21262D;
+    background: #161B22;
+    color: #8B949E;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .tab-pill:hover, .tab-pill.active {
+    background: #00C9A7;
+    color: #0D1117;
+    border-color: #00C9A7;
+    font-weight: 600;
+  }
+
+  .doc-section {
+    display: none;
+  }
+
+  .doc-section.active { display: block; }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #21262D;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #00C9A7;
+    margin: 24px 0 8px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #C9D1D9;
+    margin-bottom: 12px;
+  }
+
+  ul {
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  ul li {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #C9D1D9;
+    margin-bottom: 4px;
+  }
+
+  .highlight {
+    background: rgba(0,201,167,0.08);
+    border-left: 3px solid #00C9A7;
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+    font-size: 0.88rem;
+    color: #C9D1D9;
+  }
+
+  .contact-box {
+    background: #161B22;
+    border: 1px solid #21262D;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 32px;
+    font-size: 0.88rem;
+    color: #8B949E;
+  }
+
+  .contact-box a { color: #00C9A7; text-decoration: none; }
+
+  footer {
+    background: #161B22;
+    border-top: 1px solid #21262D;
+    padding: 24px 40px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #8B949E;
+  }
+
+  footer a { color: #00C9A7; text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">TechPath</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#courses">Courses</a>
+    <a href="index.html#pricing">Pricing</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Legal Documents</h1>
+  <p>Please read these documents carefully before using TechPath.</p>
+  <div class="updated">Last updated: 3 July 2026</div>
+</div>
+
+<div class="container">
+
+  <div class="section-tabs">
+    <a class="tab-pill active" onclick="showDoc('terms')">Terms & Conditions</a>
+    <a class="tab-pill" onclick="showDoc('refund')">Refund Policy</a>
+    <a class="tab-pill" onclick="showDoc('privacy')">Privacy Policy</a>
+  </div>
+
+  <!-- TERMS & CONDITIONS -->
+  <div class="doc-section active" id="doc-terms">
+    <h2>Terms & Conditions</h2>
+
+    <h3>1. Acceptance of Terms</h3>
+    <p>By accessing or using TechPath ("the Platform"), you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the Platform. These terms apply to all users, including visitors, registered users, and subscribers.</p>
+
+    <h3>2. About TechPath</h3>
+    <p>TechPath is an online IT learning platform that provides structured courses in networking, cybersecurity, cloud computing, and coding. The platform is operated by Teboho Malau, based in South Africa.</p>
+
+    <h3>3. Subscriptions & Payments</h3>
+    <p>TechPath offers the following subscription plans:</p>
+    <ul>
+      <li>Daily: R16 per day</li>
+      <li>Monthly: R100 per month</li>
+      <li>Annual: R500 per year</li>
+    </ul>
+    <p>All payments are processed securely via PayFast. By subscribing, you authorise TechPath to charge your selected payment method for the chosen subscription period.</p>
+    <p>Subscriptions are activated immediately upon successful payment confirmation from PayFast.</p>
+
+    <h3>4. User Accounts</h3>
+    <p>You must register with a valid South African ID number and accurate personal information. You are responsible for maintaining the confidentiality of your login credentials. TechPath reserves the right to suspend accounts found to be sharing login credentials or involved in fraudulent activity.</p>
+
+    <h3>5. Acceptable Use</h3>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Share your account credentials with others</li>
+      <li>Copy, distribute, or reproduce any course content without permission</li>
+      <li>Use the platform for any unlawful purpose</li>
+      <li>Attempt to gain unauthorised access to any part of the platform</li>
+    </ul>
+
+    <h3>6. Intellectual Property</h3>
+    <p>All course content, materials, and platform design are the intellectual property of TechPath. Unauthorised reproduction or distribution is strictly prohibited.</p>
+
+    <h3>7. Availability</h3>
+    <p>TechPath strives to maintain platform availability at all times. However, we do not guarantee uninterrupted access and are not liable for any downtime caused by maintenance, technical issues, or factors beyond our control.</p>
+
+    <h3>8. Limitation of Liability</h3>
+    <p>TechPath provides educational content for informational purposes. We are not liable for any direct or indirect damages arising from the use of the platform or reliance on course content.</p>
+
+    <h3>9. Changes to Terms</h3>
+    <p>TechPath reserves the right to update these Terms at any time. Continued use of the platform after changes constitutes acceptance of the updated Terms.</p>
+
+    <h3>10. Governing Law</h3>
+    <p>These Terms are governed by the laws of the Republic of South Africa. Any disputes shall be resolved in South African courts.</p>
+
+    <div class="contact-box">
+      For questions about these Terms, contact us at <a href="mailto:malauteboho1@gmail.com">malauteboho1@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- REFUND POLICY -->
+  <div class="doc-section" id="doc-refund">
+    <h2>Refund Policy</h2>
+
+    <div class="highlight">
+      TechPath is committed to customer satisfaction. Please read this policy carefully before subscribing.
+    </div>
+
+    <h3>1. Daily Subscriptions (R16/day)</h3>
+    <p>Due to the short-term nature of daily subscriptions, <strong>no refunds</strong> are issued once the subscription has been activated and access to content has been granted.</p>
+
+    <h3>2. Monthly Subscriptions (R100/month)</h3>
+    <p>Refund requests for monthly subscriptions will be considered within <strong>7 days</strong> of the subscription start date, provided:</p>
+    <ul>
+      <li>The request is made within 7 days of the initial payment</li>
+      <li>Less than 20% of the course content has been accessed</li>
+      <li>A valid reason is provided</li>
+    </ul>
+    <p>Refunds will not be issued after 7 days or if significant course content has been consumed.</p>
+
+    <h3>3. Annual Subscriptions (R500/year)</h3>
+    <p>Annual subscription refund requests will be considered within <strong>14 days</strong> of the subscription start date, subject to the same conditions as monthly subscriptions above. After 14 days, no refunds will be issued.</p>
+
+    <h3>4. How to Request a Refund</h3>
+    <p>To request a refund, send an email to <a href="mailto:malauteboho1@gmail.com" style="color:#00C9A7;">malauteboho1@gmail.com</a> with the following:</p>
+    <ul>
+      <li>Your full name and registered email address</li>
+      <li>Your PayFast payment reference number</li>
+      <li>The reason for your refund request</li>
+    </ul>
+
+    <h3>5. Processing</h3>
+    <p>Approved refunds will be processed within <strong>5–7 business days</strong> back to the original payment method. TechPath reserves the right to decline refund requests that do not meet the above criteria.</p>
+
+    <h3>6. Technical Issues</h3>
+    <p>If you experience a technical issue that prevents access to the platform, please contact us first. We will make every effort to resolve the issue before processing a refund.</p>
+
+    <h3>7. Chargebacks</h3>
+    <p>Initiating a chargeback without first contacting TechPath will result in immediate account suspension. We encourage users to contact us directly to resolve any payment disputes.</p>
+
+    <div class="contact-box">
+      Refund requests: <a href="mailto:malauteboho1@gmail.com">malauteboho1@gmail.com</a><br>
+      We aim to respond to all refund requests within 2 business days.
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div class="doc-section" id="doc-privacy">
+    <h2>Privacy Policy</h2>
+
+    <h3>1. Information We Collect</h3>
+    <p>When you register on TechPath, we collect:</p>
+    <ul>
+      <li>Full name and South African ID number</li>
+      <li>Email address and contact number</li>
+      <li>Payment information (processed by PayFast — we do not store card details)</li>
+      <li>Course progress and usage data</li>
+    </ul>
+
+    <h3>2. How We Use Your Information</h3>
+    <p>Your information is used to:</p>
+    <ul>
+      <li>Create and manage your account</li>
+      <li>Process subscription payments via PayFast</li>
+      <li>Track your learning progress</li>
+      <li>Send important account notifications</li>
+      <li>Comply with South African legal and regulatory requirements</li>
+    </ul>
+
+    <h3>3. Data Security</h3>
+    <p>We take reasonable technical measures to protect your personal data. Passwords are encrypted and payment data is handled exclusively by PayFast, a PCI-DSS compliant payment processor.</p>
+
+    <h3>4. Sharing of Information</h3>
+    <p>We do not sell or share your personal information with third parties, except where required by law or necessary to process your payment (PayFast).</p>
+
+    <h3>5. Your Rights (POPIA)</h3>
+    <p>In accordance with the Protection of Personal Information Act (POPIA), you have the right to access, correct, or request deletion of your personal data. Contact us at <a href="mailto:malauteboho1@gmail.com" style="color:#00C9A7;">malauteboho1@gmail.com</a> to exercise these rights.</p>
+
+    <h3>6. Cookies</h3>
+    <p>TechPath uses basic session cookies to maintain your login state. We do not use tracking or advertising cookies.</p>
+
+    <div class="contact-box">
+      Privacy enquiries: <a href="mailto:malauteboho1@gmail.com">malauteboho1@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div>© 2026 TechPath. All rights reserved.</div>
+  <div style="margin-top:8px;">
+    <a href="index.html">Home</a>
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="terms.html">Refund Policy</a>
+  </div>
+</footer>
+
+<script>
+function showDoc(id) {
+  document.querySelectorAll('.doc-section').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.tab-pill').forEach(t => t.classList.remove('active'));
+  document.getElementById('doc-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
